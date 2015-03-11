@@ -21,6 +21,11 @@ You need Github & PyPI update access.
     #Bump version for next release
     vi lib/version.py
 
+Note: if you make a mistake tagging you can undo it using:
+
+    git tag -d $RELEASETAG
+    git push origin ":refs/tags/$RELEASETAG"
+
 Assumes you've set up `index-servers` in [`~/.pypirc`](https://docs.python.org/2/distutils/packageindex.html#pypirc) akin to:
 
     # Tells distutils what package indexes you can push to
