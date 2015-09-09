@@ -43,3 +43,30 @@ It would be reasonable to have that included in the identifying information as w
 This would result in a different hash from the first case.
 
 ## Generating the bitwise ID
+
+Execute the following steps to generate the bitwise, numerical value of the hash
+
+* Serialize the input as an ordered mapping (see previous section) as a JSON string with no extraneous whitespace.
+* Generate 64 bits from this string by taking the least significant 64 bits from a 128-bit MurmurHash3, yielding the resulting bitwise ID
+
+### Notes
+
+Example JSON serialization:
+
+    [["http://schema.org/name":"Jonathan Bruce Postel"],["http://schema.org/birthDate":"1943-08-06"],["http://schema.org/deathDate":"1998-10-16"]]
+
+Above has an MD5 checksum of 05e9b80e0e0f850974aae3ac76b08067
+
+[MurmurHash](https://en.wikipedia.org/wiki/MurmurHash) "is a non-cryptographic hash function suitable for general hash-based lookup. It was created by Austin Appleby in 2008, and exists in a number of variants, all of which have been released into the public domain."
+
+### Example
+
+The sample input
+
+    [["http://schema.org/name":"Jonathan Bruce Postel"],["http://schema.org/birthDate":"1943-08-06"],["http://schema.org/deathDate":"1998-10-16"]]
+
+Generates 64 least significant bits as 7b8cb86f7a4d3c10 in hex form. The bits 30fdc5e7af4974fd are discarded from the MurmurHash3 result.
+
+## Generating the character string hash
+
+
