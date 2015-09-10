@@ -4,7 +4,7 @@ This process is technically a one-way reductive hash which means that there is a
 
 ## Input: identifying data components
 
-The identifying components are passed to the hash algorithm as an ordered mapping in key-value pairs. So for example, the following is an example Versa literate (Markdown) representation of a book using the schema.org <!-- [bibfra.me](http://bibfra.me) --> vocabulary.
+The identifying components are passed to the hash algorithm as an ordered mapping in key-value pairs. So for example, the following is a Versa literate (Markdown) representation of a book using the schema.org <!-- [bibfra.me](http://bibfra.me) --> vocabulary.
 
     # jon-postel [Person]
 
@@ -84,5 +84,5 @@ Unfortunately there are only 66 readily available ASCII characters for URL-safe 
 
 `7b8cb86f7a4d3c10` hex is converted to the bytes `10 3c 4d 7a 6f b8 8c 7b`
 
-This octet sequence base64 encoded is `EDxNem-4jHs`
+This octet sequence base64 encoded is `EDxNem-4jHs` (note: in standard Base64 this would be `EDxNem+4jHs`)
 
