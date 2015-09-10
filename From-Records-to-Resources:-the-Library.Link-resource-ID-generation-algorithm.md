@@ -65,8 +65,24 @@ The sample input
 
     [["http://schema.org/name":"Jonathan Bruce Postel"],["http://schema.org/birthDate":"1943-08-06"],["http://schema.org/deathDate":"1998-10-16"]]
 
-Generates 64 least significant bits as 7b8cb86f7a4d3c10 in hex form. The bits 30fdc5e7af4974fd are discarded from the MurmurHash3 result.
+Generates 64 least significant bits as `7b8cb86f7a4d3c10` in hex form (8902693352337390608 decimal). The bits `30fdc5e7af4974fd` are discarded from the MurmurHash3 result.
 
 ## Generating the character string hash
 
+Execute the following steps to convert the bitwise, numerical value of the hash into a string form which can be used, e.g. as a slug in a URI.
+
+* Interpret the bitwise hash as a 64-bit signed int and convert this to an octet sequence (e.g. byte string)
+* Use a URL-safe Base64 encoding variant to encode the octet sequence in big-endian ("network") byte order
+
+### Notes
+
+The Base64 variant to be used is a URL-safe alphabet, using `-` instead of `+` and `_` instead of `/`, but otherwise using the standard Base64 alphabet.
+
+Unfortunately there are only 66 readily available ASCII characters for URL-safe encoding, according to [RFC 3986](https://www.ietf.org/rfc/rfc3986.txt). This rules out more compressed encodings such as Ascii85. And yes, this is all anglocentric, but unfortunately a practical limitation for use on the Web.
+
+### Example
+
+`7b8cb86f7a4d3c10` hex is converted to the bytes `10 3c 4d 7a 6f b8 8c 7b`
+
+This octet sequence base64 encoded is `EDxNem-4jHs`
 
