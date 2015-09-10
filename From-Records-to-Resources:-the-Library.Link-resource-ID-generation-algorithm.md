@@ -15,11 +15,12 @@ The identifying components are passed to the hash algorithm as an ordered mappin
 
 The input space has its own ID defined "jon-postel" but presumably you would not want this to affect the hash. The first step is to decide which of the properties to include as identifying data components for the hash. One might decide to include `name` and `birthDate`, or one might decide to also include `gender`. This is a decision which will change the has result, so it should be made carefully for each class of resource.
 
-In the above case the resulting ordered hash instance can be represented as follows in JSON. Notice the expansion of the property URLs.
+In the above case the resulting ordered hash instance can be represented as follows in JSON. Notice the expansion of the property URLs, and the inclusion of a resource type (using the Versa vocabulary).
 
     [
-        ["http://schema.org/name": "Jonathan Bruce Postel"],
-        ["http://schema.org/birthDate": "1943-08-06"]
+        ["http://bibfra.me/purl/versa/type", "http://schema.org/Person"],
+        ["http://schema.org/name", "Jonathan Bruce Postel"],
+        ["http://schema.org/birthDate", "1943-08-06"]
     ]
 
 The situation is complicated by the fact that different databases might have different data about an entity which could be considered identifying. For example if another database also recorded a `deathDate`.
@@ -35,9 +36,10 @@ The situation is complicated by the fact that different databases might have dif
 It would be reasonable to have that included in the identifying information as well, resulting in the following input to the hash generation.
 
     [
-        ["http://schema.org/name": "Jonathan Bruce Postel"],
-        ["http://schema.org/birthDate": "1943-08-06"],
-        ["http://schema.org/deathDate": "1998-10-16"]
+        ["http://bibfra.me/purl/versa/type", "http://schema.org/Person"],
+        ["http://schema.org/name", "Jonathan Bruce Postel"],
+        ["http://schema.org/birthDate", "1943-08-06"],
+        ["http://schema.org/deathDate", "1998-10-16"]
     ]
 
 This would result in a different hash from the first case.
@@ -53,9 +55,9 @@ Execute the following steps to generate the bitwise, numerical value of the hash
 
 Example JSON serialization:
 
-    [["http://schema.org/name":"Jonathan Bruce Postel"],["http://schema.org/birthDate":"1943-08-06"],["http://schema.org/deathDate":"1998-10-16"]]
+    [["http://bibfra.me/purl/versa/type","http://schema.org/Person"],["http://schema.org/name","Jonathan Bruce Postel"],["http://schema.org/birthDate","1943-08-06"],["http://schema.org/deathDate","1998-10-16"]]
 
-Above has an MD5 checksum of 05e9b80e0e0f850974aae3ac76b08067
+Above has an MD5 checksum of b41b8f0197bf4adef0ddc6a37201780e
 
 [MurmurHash](https://en.wikipedia.org/wiki/MurmurHash) "is a non-cryptographic hash function suitable for general hash-based lookup. It was created by Austin Appleby in 2008, and exists in a number of variants, all of which have been released into the public domain."
 
@@ -63,9 +65,9 @@ Above has an MD5 checksum of 05e9b80e0e0f850974aae3ac76b08067
 
 The sample input
 
-    [["http://schema.org/name":"Jonathan Bruce Postel"],["http://schema.org/birthDate":"1943-08-06"],["http://schema.org/deathDate":"1998-10-16"]]
+    [["http://bibfra.me/purl/versa/type","http://schema.org/Person"],["http://schema.org/name","Jonathan Bruce Postel"],["http://schema.org/birthDate","1943-08-06"],["http://schema.org/deathDate","1998-10-16"]]
 
-Generates 64 least significant bits as `7b8cb86f7a4d3c10` in hex form (8902693352337390608 decimal). The bits `30fdc5e7af4974fd` are discarded from the MurmurHash3 result.
+Generates 64 least significant bits as `-146df392c6986b1c` in hex form (-1472100464942672668 decimal). The bits `92429164799203319` are discarded from the MurmurHash3 result.
 
 ## Generating the character string hash
 
@@ -82,7 +84,12 @@ Unfortunately there are only 66 readily available ASCII characters for URL-safe 
 
 ### Example
 
-`7b8cb86f7a4d3c10` hex is converted to the bytes `10 3c 4d 7a 6f b8 8c 7b`
+`-146df392c6986b1c` hex is converted to the bytes `eb 92 0c 6d 39 67 94 e4`
 
-This octet sequence base64 encoded is `EDxNem-4jHs` (note: in standard Base64 this would be `EDxNem+4jHs`)
+This octet sequence base64 encoded is `65IMbTlnlOQ`
 
+An input of:
+
+    [["http://bibfra.me/purl/versa/type","http://schema.org/Person"],["http://schema.org/name","Augusta Ada King"]]
+
+would result in an encoding `xjgOrUFiw_o`, where the '_' would have been `/` in the standard Base64 encoding.
