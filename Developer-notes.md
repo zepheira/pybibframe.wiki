@@ -1,30 +1,57 @@
 # pybibframe developer notes
 
-## Release
+## Preparation
 
 You need Github & PyPI update access.
 
+You should also have pypandoc installed, if possible. On Debian-ish systems:
+
+    #Next two lines of comments still rleevant? Not sure
+    #Update setup.py LONGDESC with README.md. You can use http://johnmacfarlane.net/pandoc/try/ though you might have to split the conversion in two since it seems to have a length limit
+    #Upload to PyPI Test then check the package page at https://testpypi.python.org/pypi/pybibframe...
+    sudo apt-get install pandoc
+    #pandoc is Python 2.x only, so switch to a py2 VM, then:
+    pip install pypandoc
+
+Actually at present, until pandoc supports Python 3 we have to generate an RST README by hand and then paste it into setup.py, as discussed below.
+
+## Release
+
     #Update README.md
     vi README.md
-    #Update setup.py LONGDESC with README.md. You can use http://johnmacfarlane.net/pandoc/try/ though you might have to split the conversion in two since it seems to have a length limit
-    #Upload to PyPI Test then check the package page at https://testpypi.python.org/pypi/pybibframe
+    #Generate RST from MD
+    pandoc -t rst README.md > /tmp/README.rst 
+    #Next copy the contents of /tmp/README.rst into the LONGDESC constant in setup.py
+    #Upload to PyPI Test
     python setup.py sdist upload -r pypitest
+
+Now check the [updated package page](https://testpypi.python.org/pypi/pybibframe). For example if you're seeing raw RST description rather than HTML, it might be a [link whitelist issue](http://stackoverflow.com/questions/16367770/my-rst-readme-is-not-formatted-on-pypi-python-org).  Once it looks all good, proceed to the real release.
+
+First issue a pull request on GitHub to merge develop branch to master, then:
+
+    #Switch to master
+    git checkout master
+
     #Upload to PyPI
     python setup.py sdist upload -r pypi
-    #Select tag name
-    export RELEASETAG=v0.9.0 #This works for bash. Tweak to taste.
+    #Select tag name, update according to released version
     #Tag release
+    export RELEASETAG=v0.9.2
     git tag -a $RELEASETAG -m "Release of version $RELEASETAG" #Must be double, not single quotes
     #Push the tag to Github
     git push origin $RELEASETAG
     #Hmm how about git push --tags origin master ?
-    #Bump version for next release
-    vi lib/version.py
 
 Note: if you make a mistake tagging you can undo it using:
 
     git tag -d $RELEASETAG
     git push origin ":refs/tags/$RELEASETAG"
+
+Finally switch back to develop branch
+
+    git checkout develop
+    #Bump version for next release
+    vi lib/version.py
 
 Assumes you've set up `index-servers` in [`~/.pypirc`](https://docs.python.org/2/distutils/packageindex.html#pypirc) akin to:
 
@@ -45,3 +72,4 @@ Assumes you've set up `index-servers` in [`~/.pypirc`](https://docs.python.org/2
     repository: https://testpypi.python.org/pypi
     username: {{your_username}}
     password: {{your_password}}
+
