@@ -27,7 +27,12 @@ Actually at present, until pandoc supports Python 3 we have to generate an RST R
 
 Now check the [updated package page](https://testpypi.python.org/pypi/pybibframe). For example if you're seeing raw RST description rather than HTML, it might be a [link whitelist issue](http://stackoverflow.com/questions/16367770/my-rst-readme-is-not-formatted-on-pypi-python-org).  Once it looks all good, proceed to the real release.
 
-First issue a pull request on GitHub to merge develop branch to master, then:
+First issue a pull request on GitHub to merge develop branch to master. You can do this by 
+
+* Make sure you're on Branch: master, then "New pull request"
+* Address any conflicts then click "Merge pull request" then "Confirm merge"
+
+Then:
 
     #Switch to master
     git checkout master
