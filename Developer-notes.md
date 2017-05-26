@@ -30,6 +30,7 @@ Now check the [updated package page](https://testpypi.python.org/pypi/pybibframe
 First issue a pull request on GitHub to merge develop branch to master. You can do this by 
 
 * Make sure you're on Branch: master, then "New pull request"
+ * Change base from the uo/pybibframe/master to z/pybibframe/master and the head fork to compare:z/pybibframe/develop
 * Address any conflicts then click "Merge pull request" then "Confirm merge"
 
 Then:
@@ -41,7 +42,7 @@ Then:
     python setup.py sdist upload -r pypi
     #Select tag name, update according to released version
     #Tag release
-    export RELEASETAG=v0.9.2
+    export RELEASETAG=v1.0.1
     git tag -a $RELEASETAG -m "Release of version $RELEASETAG" #Must be double, not single quotes
     #Push the tag to Github
     git push origin $RELEASETAG
@@ -57,6 +58,7 @@ Finally switch back to develop branch
     git checkout develop
     #Bump version for next release
     vi lib/version.py
+    git commit -am "Bump version"
 
 Assumes you've set up `index-servers` in [`~/.pypirc`](https://docs.python.org/2/distutils/packageindex.html#pypirc) akin to:
 
