@@ -41,18 +41,8 @@ Then back on cmdline:
     #Upload to PyPI
     python setup.py sdist #Then check the contents of dist folder
     twine upload dist/*
-    #Select tag name, update according to released version
-    #Tag release
-    export RELEASETAG=v1.0.2
-    git tag -a $RELEASETAG -m "Release of version $RELEASETAG" #Must be double, not single quotes
-    #Push the tag to Github
-    git push origin $RELEASETAG
-    #Hmm how about git push --tags origin master ?
 
-Note: if you make a mistake tagging you can undo it using:
-
-    git tag -d $RELEASETAG
-    git push origin ":refs/tags/$RELEASETAG"
+Use [GitHub to prepare a release](https://github.com/zepheira/pybibframe/releases/)
 
 Finally switch back to develop branch
 
@@ -61,7 +51,9 @@ Finally switch back to develop branch
     vi lib/version.py
     git commit -am "Bump version"
 
-Assumes you use [testpypi](https://wiki.python.org/moin/TestPyPI) and so have set up `index-servers` in [`~/.pypirc`](https://packaging.python.org/tutorials/distributing-packages/#uploading-your-project-to-pypi)
+## Assumptions
+
+You use [testpypi](https://wiki.python.org/moin/TestPyPI) and so have set up `index-servers` in [`~/.pypirc`](https://packaging.python.org/tutorials/distributing-packages/#uploading-your-project-to-pypi)
 
     [distutils]
     index-servers=
@@ -76,3 +68,19 @@ Assumes you use [testpypi](https://wiki.python.org/moin/TestPyPI) and so have se
     repository = https://testpypi.python.org/pypi
     username = <your user name goes here>
     password = <your test password goes here>
+
+## Obsolete release tagging steps
+
+    #Select tag name, update according to released version
+    #Tag release
+    export RELEASETAG=v1.0.2
+    git tag -a $RELEASETAG -m "Release of version $RELEASETAG" #Must be double, not single quotes
+    #Push the tag to Github
+    git push origin $RELEASETAG
+    #Hmm how about git push --tags origin master ?
+
+Note: if you make a mistake tagging you can undo it using:
+
+    git tag -d $RELEASETAG
+    git push origin ":refs/tags/$RELEASETAG"
+
