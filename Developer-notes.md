@@ -6,9 +6,6 @@ You need Github & PyPI update access.
 
 You should also have pypandoc installed, if possible. On Debian-ish systems:
 
-    #Next two lines of comments still rleevant? Not sure
-    #Update setup.py LONGDESC with README.md. You can use http://johnmacfarlane.net/pandoc/try/ though you might have to split the conversion in two since it seems to have a length limit
-    #Upload to PyPI Test then check the package page at https://testpypi.python.org/pypi/pybibframe...
     sudo apt-get install pandoc
     #pandoc is Python 2.x only, so switch to a py2 VM, then:
     pip install pypandoc
@@ -30,19 +27,23 @@ Now check the [updated package page](https://testpypi.python.org/pypi/pybibframe
 First issue a pull request on GitHub to merge develop branch to master. You can do this by 
 
 * Make sure you're on Branch: master, then "New pull request"
- * Change base from the uo/pybibframe/master to z/pybibframe/master and the head fork to compare:z/pybibframe/develop
-* Address any conflicts then click "Merge pull request" then "Confirm merge"
+ * Change base from the uo/pybibframe/master to z/pybibframe/master and the head fork to compare:develop
+* Click "Create pull request", fill the form & address any conflicts
+* Click "Merge pull request" then "Confirm merge"
+* Do not delete the develop branch
 
-Then:
+Then back on cmdline:
 
     #Switch to master
     git checkout master
+    git pull
 
     #Upload to PyPI
-    python setup.py sdist upload -r pypi
+    python setup.py sdist #Then check the contents of dist folder
+    twine upload dist/*
     #Select tag name, update according to released version
     #Tag release
-    export RELEASETAG=v1.0.1
+    export RELEASETAG=v1.0.2
     git tag -a $RELEASETAG -m "Release of version $RELEASETAG" #Must be double, not single quotes
     #Push the tag to Github
     git push origin $RELEASETAG
@@ -60,23 +61,18 @@ Finally switch back to develop branch
     vi lib/version.py
     git commit -am "Bump version"
 
-Assumes you've set up `index-servers` in [`~/.pypirc`](https://docs.python.org/2/distutils/packageindex.html#pypirc) akin to:
+Assumes you use [testpypi](https://wiki.python.org/moin/TestPyPI) and so have set up `index-servers` in [`~/.pypirc`](https://packaging.python.org/tutorials/distributing-packages/#uploading-your-project-to-pypi)
 
-    # Tells distutils what package indexes you can push to
-    [distutils] 
-    index-servers =
+    [distutils]
+    index-servers=
         pypi
-        pypitest
+        testpypi
 
-    # authentication details for live PyPI
     [pypi]
-    repository: https://pypi.python.org/pypi
-    username: {{your_username}}
-    password: {{your_password}}
+    username = <your user name goes here>
+    password = <your live password optionally goes here>
 
-    # authentication details for test PyPI
-    [pypitest]
-    repository: https://testpypi.python.org/pypi
-    username: {{your_username}}
-    password: {{your_password}}
-
+    [testpypi]
+    repository = https://testpypi.python.org/pypi
+    username = <your user name goes here>
+    password = <your test password goes here>
