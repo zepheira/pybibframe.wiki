@@ -51,9 +51,15 @@ Finally switch back to develop branch
     vi lib/version.py
     git commit -am "Bump version"
 
-## Assumptions
+## Updating docs
 
-You use [testpypi](https://wiki.python.org/moin/TestPyPI) and so have set up `index-servers` in [`~/.pypirc`](https://packaging.python.org/tutorials/distributing-packages/#uploading-your-project-to-pypi)
+You need sphinx
+
+![Sphinx install details](http://gonzaga.ogbuji.net/~uche/zepheira/2018/sphinxinstall.png)
+
+## Preparation for pushing to PyPI
+
+Also use [testpypi](https://wiki.python.org/moin/TestPyPI), so set up `index-servers` in [`~/.pypirc`](https://packaging.python.org/tutorials/distributing-packages/#uploading-your-project-to-pypi)
 
     [distutils]
     index-servers=
