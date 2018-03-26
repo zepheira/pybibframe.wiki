@@ -20,7 +20,8 @@ Actually at present, until pandoc supports Python 3 we have to generate an RST R
     pandoc -t rst README.md > /tmp/README.rst 
     #Next copy the contents of /tmp/README.rst into the LONGDESC constant in setup.py
     #Upload to PyPI Test
-    python setup.py sdist upload -r pypitest
+    python setup.py sdist #Then check the contents of dist folder
+    twine upload dist/* -r testpypi
 
 Now check the [updated package page](https://testpypi.python.org/pypi/pybibframe). For example if you're seeing raw RST description rather than HTML, it might be a [link whitelist issue](http://stackoverflow.com/questions/16367770/my-rst-readme-is-not-formatted-on-pypi-python-org).  Once it looks all good, proceed to the real release.
 
@@ -57,7 +58,7 @@ You need sphinx
 
 ![Sphinx install details](http://gonzaga.ogbuji.net/~uche/zepheira/2018/sphinxinstall.png)
 
-## Preparation for pushing to PyPI
+## One-time step per developer: Preparation for pushing to PyPI
 
 Also use [testpypi](https://wiki.python.org/moin/TestPyPI), so set up `index-servers` in [`~/.pypirc`](https://packaging.python.org/tutorials/distributing-packages/#uploading-your-project-to-pypi)
 
